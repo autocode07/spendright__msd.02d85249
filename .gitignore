@@ -1,0 +1,10 @@
+*~
+.#*
+.DS_Store
+\#*#
+*.pyc
+*.sqlite
+*.tmp
+*.egg-info
+/build
+/dist

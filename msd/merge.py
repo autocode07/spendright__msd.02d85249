@@ -77,11 +77,6 @@ def merge_dicts(ds):
     for d in ds:
         for k, v in d.items():
             if k not in result:
-                if hasattr(v, 'copy'):
-                    result[k] = v.copy()
-                else:
-                    result[k] = v
-            else:
                 if hasattr(result[k], 'update'):
                     result[k].update(v)
                 elif hasattr(result[k], 'extend'):
@@ -89,6 +84,11 @@ def merge_dicts(ds):
                 elif result[k] is None:
                     result[k] = v
                 elif result[k] == '' and v != '':
+                    result[k] = v
+            else:
+                if hasattr(v, 'copy'):
+                    result[k] = v.copy()
+                else:
                     result[k] = v
 
     return result
